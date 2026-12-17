@@ -20,7 +20,9 @@ def ist_fachlehrer_seite(page_html: str) -> bool:
 
 def parse_thread_links(page_html: str) -> list[ThreadLink]:
     """Extract conversation links from the Fachlehrer overview page."""
-    rows = lhtml.fromstring(page_html).xpath("//tr[@class='message-row']")
+    # contains() statt exaktem Vergleich: unbeantwortete Zeilen tragen zusaetzlich
+    # die Klasse "unread" (class="message-row unread") und fielen sonst durch.
+    rows = lhtml.fromstring(page_html).xpath("//tr[contains(@class, 'message-row')]")
     links = []
     for row in rows:
         match = _ONCLICK_RE.search(row.get("onclick", ""))

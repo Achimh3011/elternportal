@@ -23,6 +23,8 @@ def test_thread_links_parsen(fixture_html):
     assert links[0].ident == "21-5001"
     assert links[0].lehrer == "Erika Mustermann"
     assert links[0].letzte_nachricht == datetime(2026, 11, 23, 13, 44)
+    # Der zweite Link sitzt in einer "message-row unread"-Zeile (ohne Antwort)
+    # und darf nicht uebersprungen werden.
     assert links[1].ident == "13-5002"
     assert links[1].lehrer == "Max Beispiellehrer"
 
